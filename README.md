@@ -1,5 +1,9 @@
 # Service Pulse
 
+[Open the live dashboard](https://saksham84.github.io/service-pulse/)
+
+GitHub Pages serves a static snapshot from the `gh-pages` branch. It uses the same cleaned data as the local API. Changes to `main` require a separate Pages deployment.
+
 A morning operations dashboard for eight services, October 1–30, 2026.
 
 **Start with search.** Its request-weighted error rate rose from 0.84% on October 17–23 to 2.70% on October 24–30. Click **View service** to isolate its daily trend. Check the latency and error logs for that period before assigning a cause.
