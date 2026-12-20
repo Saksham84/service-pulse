@@ -10,6 +10,8 @@ With Node.js 18 or newer, run `npm start` in this folder and open http://127.0.0
 
 ## How it works
 
+If port 3000 is busy, open the alternate local URL printed by the server. An explicitly set PORT stays fixed. Press Ctrl+C to stop the server.
+
 - server.js reads the supplied snapshot once at startup. GET /api/usage returns normalized rows, service names, dates and quality notes. Restart to reload the file.
 - public/data.js contains pure functions shared by Node and the browser. public/app.js applies the inclusive date and service filters locally. Search only narrows the table. Click a service name to filter the entire page.
 - Error rate divides total errors by total requests. Peak daily p95 is the highest reported daily p95, since the raw observations needed for a combined percentile are unavailable. Known cost sums valid amounts in cents.
