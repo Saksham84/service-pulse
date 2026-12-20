@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Service Pulse | Operations</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <nav>
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="10" fill="#5ce2ba" />
+        <path
+          d="M4 18h6l4-10 6 18 4-12 2 4h4"
+          stroke="#112b31"
+          stroke-width="3"
+          fill="none"
+        /></svg
+      >Service Pulse <small>Operations</small><span id="snapshot"></span>
+    </nav>
+  </header>
+  <main>
+    <div class="bar">
+      <h1>Usage overview</h1>
+      <div class="filters">
+        <label
+          >Service<select id="service">
+            <option value="">All services</option>
+          </select></label
+        >
+        <label>From<input type="date" id="from" /></label
+        ><label>To<input type="date" id="to" /></label>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+    <p id="status" role="status">Loading usage…</p>
+    <div id="content" hidden>
+      <aside id="alert" aria-live="polite"></aside>
+      <div id="cards"></div>
+      <section>
+        <div class="bar">
+          <h2>Daily trend</h2>
+          <select id="metric" aria-label="Chart metric">
+            <option value="rate">Error rate</option>
+            <option value="requests">Requests</option>
+            <option value="cost">Known cost</option>
+          </select>
+        </div>
+        <div id="chart"></div>
+        <div id="detail"></div>
+      </section>
+      <section>
+        <div class="bar">
+          <h2>Service breakdown</h2>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search table"
+            aria-label="Search service table"
+          />
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Requests</th>
+                <th>Errors</th>
+                <th>Error rate ↓</th>
+                <th>Change (pp)</th>
+                <th>Peak daily p95</th>
+                <th>Known cost</th>
+              </tr>
+            </thead>
+            <tbody id="body"></tbody>
+          </table>
+        </div>
+        <p id="legend"></p>
+      </section>
+      <details>
+        <summary id="summary"></summary>
+        <ul id="notes"></ul>
+      </details>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>
